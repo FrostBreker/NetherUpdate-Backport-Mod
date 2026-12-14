@@ -31,6 +31,17 @@
 
 ---
 
+## 🔗 FrostBackport Ecosystem
+
+| Mod | Backports | Repository |
+| :--- | :--- | :--- |
+| **FrostBackportLib** *(Required)* | Shared APIs, tags & config | [FrostBreker/FrostBackportLib](https://github.com/FrostBreker/FrostBackportLib) |
+| **OneTwentyOneBackport** | Minecraft 1.21 *Tricky Trials* | [FrostBreker/OneTwentyOneBackport](https://github.com/FrostBreker/OneTwentyOneBackport) |
+| **OneTwentyBackport** | Minecraft 1.20 *Trails & Tales* | [FrostBreker/OneTwentyBackport](https://github.com/FrostBreker/OneTwentyBackport) |
+| **NetherUpdate** *(this repo)* | Minecraft 1.16 *Nether Update* | [FrostBreker/NetherUpdate-Backport-Mod](https://github.com/FrostBreker/NetherUpdate-Backport-Mod) |
+
+---
+
 ## 🛠️ Building from Source
 
 First install **FrostBackportLib** locally (`./gradlew publishToMavenLocal`), then:
