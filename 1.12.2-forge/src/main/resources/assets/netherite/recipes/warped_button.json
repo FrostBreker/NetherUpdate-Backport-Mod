@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netherite:warped_planks"
+    }
+  ],
+  "result": {
+    "item": "netherite:warped_button"
+  }
+}

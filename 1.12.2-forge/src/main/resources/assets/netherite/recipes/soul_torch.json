@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "S",
+    "O"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:coal",
+      "data": 0
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "O": {
+      "item": "netherite:soul_soil"
+    }
+  },
+  "result": {
+    "item": "netherite:soul_torch",
+    "count": 4
+  }
+}

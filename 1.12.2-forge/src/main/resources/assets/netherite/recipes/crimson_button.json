@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netherite:crimson_planks"
+    }
+  ],
+  "result": {
+    "item": "netherite:crimson_button"
+  }
+}

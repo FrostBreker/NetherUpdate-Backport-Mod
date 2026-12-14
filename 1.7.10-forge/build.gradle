@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
+}
+
+version = '2.0.0-1.7.10'
+group = 'fr.frostbreker.netherite'
+base.archivesName = 'netherupdate'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
+}
+
+minecraft {
+    mcVersion = '1.7.10'
+    mcpMappingChannel = 'stable'
+    mcpMappingVersion = '12'
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'fr.frostbreker.frostbackport:frostbackport-1.7.10-forge:1.0.0-1.7.10:dev'
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    from('../common-resources/assets/netherite/textures/block') {
+        exclude 'chain.png'
+        exclude 'soul_lantern.png'
+        exclude 'soul_lantern.png.mcmeta'
+        into 'assets/netherite/textures/blocks'
+    }
+    from('../common-resources/assets/netherite/textures/item') {
+        into 'assets/netherite/textures/items'
+    }
+    from('../common-resources/assets/netherite/textures/models') {
+        into 'assets/netherite/textures/models'
+    }
+    from('../common-resources/assets/netherite/textures/entity') {
+        into 'assets/netherite/textures/entity'
+    }
+    from('../common-resources/assets/netherite/sounds') {
+        into 'assets/netherite/sounds'
+    }
+    from('../common-resources/assets/netherite/sounds.json') {
+        into 'assets/netherite'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

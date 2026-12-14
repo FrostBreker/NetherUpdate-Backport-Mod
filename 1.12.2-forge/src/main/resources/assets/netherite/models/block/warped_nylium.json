@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "netherite:block/warped_nylium",
+    "side": "netherite:block/warped_nylium_side",
+    "bottom": "minecraft:blocks/netherrack"
+  }
+}

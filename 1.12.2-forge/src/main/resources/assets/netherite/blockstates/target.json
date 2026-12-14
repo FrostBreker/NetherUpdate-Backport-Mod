@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "power=0": {
+      "model": "netherite:target"
+    },
+    "power=1": {
+      "model": "netherite:target"
+    },
+    "power=2": {
+      "model": "netherite:target"
+    },
+    "power=3": {
+      "model": "netherite:target"
+    },
+    "power=4": {
+      "model": "netherite:target"
+    },
+    "power=5": {
+      "model": "netherite:target"
+    },
+    "power=6": {
+      "model": "netherite:target"
+    },
+    "power=7": {
+      "model": "netherite:target"
+    },
+    "power=8": {
+      "model": "netherite:target"
+    },
+    "power=9": {
+      "model": "netherite:target"
+    },
+    "power=10": {
+      "model": "netherite:target"
+    },
+    "power=11": {
+      "model": "netherite:target"
+    },
+    "power=12": {
+      "model": "netherite:target"
+    },
+    "power=13": {
+      "model": "netherite:target"
+    },
+    "power=14": {
+      "model": "netherite:target"
+    },
+    "power=15": {
+      "model": "netherite:target"
+    }
+  }
+}

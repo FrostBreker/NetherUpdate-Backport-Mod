@@ -1,0 +1,6 @@
+{
+  "parent": "block/trapdoor_top",
+  "textures": {
+    "texture": "netherite:block/warped_trapdoor"
+  }
+}

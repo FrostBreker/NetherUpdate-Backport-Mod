@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "netherite:warped_pressure_plate_up"
+    },
+    "powered=true": {
+      "model": "netherite:warped_pressure_plate_down"
+    }
+  }
+}

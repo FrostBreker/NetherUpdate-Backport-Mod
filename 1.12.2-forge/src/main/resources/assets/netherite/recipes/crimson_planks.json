@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netherite:crimson_stem"
+    }
+  ],
+  "result": {
+    "item": "netherite:crimson_planks",
+    "count": 4
+  }
+}

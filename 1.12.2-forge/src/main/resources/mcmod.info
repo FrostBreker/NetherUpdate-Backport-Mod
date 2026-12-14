@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "netherite",
+    "name": "NetherUpdate",
+    "description": "Minecraft 1.16 Nether Update backport for Forge 1.12.2 — part of the FrostBackport Ecosystem.",
+    "version": "2.0.0-1.12.2",
+    "mcversion": "1.12.2",
+    "authorList": ["FrostBreker"],
+    "logoFile": "logo.png",
+    "requiredMods": ["frostbackport"]
+  }
+]

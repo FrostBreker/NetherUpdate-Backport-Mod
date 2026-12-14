@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "netherite:crimson_stem"
+    },
+    "axis=z": {
+      "model": "netherite:crimson_stem",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "netherite:crimson_stem",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

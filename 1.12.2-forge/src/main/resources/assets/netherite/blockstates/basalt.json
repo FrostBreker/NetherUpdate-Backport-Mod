@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "netherite:basalt"
+    },
+    "axis=z": {
+      "model": "netherite:basalt",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "netherite:basalt",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

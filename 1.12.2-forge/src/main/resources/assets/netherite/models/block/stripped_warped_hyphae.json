@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "netherite:block/stripped_warped_stem",
+    "side": "netherite:block/stripped_warped_stem"
+  }
+}

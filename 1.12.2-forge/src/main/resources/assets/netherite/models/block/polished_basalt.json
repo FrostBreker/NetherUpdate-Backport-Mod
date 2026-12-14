@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "netherite:block/polished_basalt_top",
+    "side": "netherite:block/polished_basalt_side"
+  }
+}

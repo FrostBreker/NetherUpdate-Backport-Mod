@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "netherite:netherite_block"
+    }
+  ],
+  "result": {
+    "item": "netherite:netherite_ingot",
+    "count": 9
+  }
+}

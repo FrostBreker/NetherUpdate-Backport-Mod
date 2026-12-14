@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "netherite:block/crimson_planks",
+    "top": "netherite:block/crimson_planks",
+    "side": "netherite:block/crimson_planks"
+  }
+}

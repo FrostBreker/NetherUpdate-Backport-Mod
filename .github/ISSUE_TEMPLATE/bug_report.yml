@@ -1,0 +1,33 @@
+name: Bug Report
+description: Report a bug or crash in NetherUpdate
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: mc_version
+    attributes:
+      label: Minecraft Version
+      options:
+        - "1.12.2"
+        - "1.7.10"
+    validations:
+      required: true
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod, FrostBackportLib & Forge Version
+      placeholder: "e.g. NetherUpdate 2.0.0, FrostBackportLib 1.0.0, Forge 14.23.5.2860"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Steps to Reproduce
+      placeholder: Describe what happened and how to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Crash Report / latest.log
+      description: Paste a link (mclo.gs / Pastebin) or relevant log snippet.

@@ -1,0 +1,6 @@
+{
+  "parent": "block/wall_side",
+  "textures": {
+    "wall": "netherite:block/polished_blackstone_bricks"
+  }
+}

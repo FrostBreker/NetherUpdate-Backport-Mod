@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "netherite:soul_torch"
+    },
+    "facing=east": {
+      "model": "netherite:soul_torch_wall"
+    },
+    "facing=south": {
+      "model": "netherite:soul_torch_wall",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "netherite:soul_torch_wall",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "netherite:soul_torch_wall",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "netherite:warped_planks"
+    }
+  },
+  "result": {
+    "item": "netherite:warped_door",
+    "count": 3
+  }
+}

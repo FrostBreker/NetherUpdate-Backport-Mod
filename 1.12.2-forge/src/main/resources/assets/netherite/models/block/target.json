@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "netherite:block/target_top",
+    "side": "netherite:block/target_side",
+    "bottom": "netherite:block/target_top"
+  }
+}

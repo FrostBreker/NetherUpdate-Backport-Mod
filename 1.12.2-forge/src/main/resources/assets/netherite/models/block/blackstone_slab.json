@@ -1,0 +1,8 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "netherite:block/blackstone",
+    "top": "netherite:block/blackstone",
+    "side": "netherite:block/blackstone"
+  }
+}

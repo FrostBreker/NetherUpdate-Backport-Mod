@@ -1,0 +1,7 @@
+{
+  "parent": "block/door_top",
+  "textures": {
+    "bottom": "netherite:block/warped_door_bottom",
+    "top": "netherite:block/warped_door_top"
+  }
+}

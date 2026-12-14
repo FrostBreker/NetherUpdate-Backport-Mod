@@ -1,0 +1,11 @@
+{
+  "music_disc.pigstep": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "netherite:records/pigstep",
+        "stream": true
+      }
+    ]
+  }
+}

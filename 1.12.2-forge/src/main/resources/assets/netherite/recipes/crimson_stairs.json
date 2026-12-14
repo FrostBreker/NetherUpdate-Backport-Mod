@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "netherite:crimson_planks"
+    }
+  },
+  "result": {
+    "item": "netherite:crimson_stairs",
+    "count": 4
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "netherite:block/warped_planks",
+    "top": "netherite:block/warped_planks",
+    "side": "netherite:block/warped_planks"
+  }
+}

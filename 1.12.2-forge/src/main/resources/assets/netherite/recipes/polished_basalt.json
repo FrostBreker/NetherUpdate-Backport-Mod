@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "netherite:basalt"
+    }
+  },
+  "result": {
+    "item": "netherite:polished_basalt",
+    "count": 4
+  }
+}
