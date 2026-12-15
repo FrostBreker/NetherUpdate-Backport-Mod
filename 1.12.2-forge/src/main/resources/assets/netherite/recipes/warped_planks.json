@@ -1,5 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "netherite:crimson_warped_wood"
+    }
+  ],
   "ingredients": [
     {
       "item": "netherite:warped_stem"

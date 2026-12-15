@@ -25,8 +25,8 @@ import net.minecraftforge.oredict.OreDictionary;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = NetherUpdateMod.MOD_ID, name = "NetherUpdate", version = "2.0.0-1.7.10",
-        acceptedMinecraftVersions = "[1.7.10]", dependencies = "required-after:frostbackport")
+@Mod(modid = NetherUpdateMod.MOD_ID, name = "NetherUpdate", version = "2.0.1-1.7.10",
+        acceptedMinecraftVersions = "[1.7.10]", dependencies = "required-after:frostbackport@[1.0.1,)")
 public class NetherUpdateMod {
     public static final String MOD_ID = "netherite";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
@@ -63,6 +63,12 @@ public class NetherUpdateMod {
         BackportCapabilities.registerFeature("netherite:soul_blocks");
         BackportCapabilities.registerFeature("netherite:respawn_anchor");
         BackportCapabilities.registerFeature("netherite:nether_mobs");
+        // Disabled nether_mobs stops natural spawns of these mobs (handled by FrostBackportLib)
+        BackportCapabilities.bindEntity("netherite:nether_mobs", Entities116.Piglin.class);
+        BackportCapabilities.bindEntity("netherite:nether_mobs", Entities116.PiglinBrute.class);
+        BackportCapabilities.bindEntity("netherite:nether_mobs", Entities116.Hoglin.class);
+        BackportCapabilities.bindEntity("netherite:nether_mobs", Entities116.Zoglin.class);
+        BackportCapabilities.bindEntity("netherite:nether_mobs", Entities116.Strider.class);
     }
 
     private void registerMob(Class<? extends Entity> cls, String name, int modId, int bgColor, int fgColor) {
@@ -81,9 +87,10 @@ public class NetherUpdateMod {
         MinecraftForge.EVENT_BUS.register(events);
         FMLCommonHandler.instance().bus().register(events);
 
-        EntityRegistry.addSpawn(Entities116.Piglin.class, 18, 2, 4, EnumCreatureType.monster, BiomeGenBase.hell);
-        EntityRegistry.addSpawn(Entities116.Hoglin.class, 10, 1, 3, EnumCreatureType.monster, BiomeGenBase.hell);
-        EntityRegistry.addSpawn(Entities116.Strider.class, 15, 1, 2, EnumCreatureType.creature, BiomeGenBase.hell);
+        // 1.7.10 has one Nether biome: ModEvents keeps piglins in the nether wastes / crimson regions and
+        // hoglins in the crimson region. Striders spawn on lava through ModEvents.onWorldTick.
+        EntityRegistry.addSpawn(Entities116.Piglin.class, 15, 3, 4, EnumCreatureType.monster, BiomeGenBase.hell);
+        EntityRegistry.addSpawn(Entities116.Hoglin.class, 9, 3, 4, EnumCreatureType.monster, BiomeGenBase.hell);
 
         OreDictionary.registerOre("ingotNetherite", ModItems.NETHERITE_INGOT);
         OreDictionary.registerOre("scrapNetherite", ModItems.NETHERITE_SCRAP);
@@ -97,6 +104,6 @@ public class NetherUpdateMod {
         OreDictionary.registerOre("logWood", ModBlocks.STRIPPED_WARPED_STEM);
         OreDictionary.registerOre("cobblestone", ModBlocks.BLACKSTONE);
 
-        LOGGER.info("NetherUpdate 2.0.0-1.7.10 initialized with FrostBackportLib!");
+        LOGGER.info("NetherUpdate 2.0.1-1.7.10 initialized with FrostBackportLib!");
     }
 }

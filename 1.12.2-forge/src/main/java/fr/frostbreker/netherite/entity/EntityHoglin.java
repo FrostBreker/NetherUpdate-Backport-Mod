@@ -42,6 +42,40 @@ public class EntityHoglin extends EntityMob {
         this.getEntityAttribute(SharedMonsterAttributes.KNOCKBACK_RESISTANCE).setBaseValue(0.6D);
     }
 
+    private int timeOutsideNether;
+
+    /** Vanilla: a hoglin outside the Nether turns into a zoglin after 300 ticks. */
+    @Override
+    public void onLivingUpdate() {
+        super.onLivingUpdate();
+        if (this.world.isRemote || this.isDead || this instanceof EntityZoglin) return;
+        if (this.world.provider.getDimension() == -1) {
+            this.timeOutsideNether = 0;
+            return;
+        }
+        if (++this.timeOutsideNether > 300) {
+            EntityZoglin zoglin = new EntityZoglin(this.world);
+            zoglin.copyLocationAndAnglesFrom(this);
+            zoglin.setNoAI(this.isAIDisabled());
+            if (this.hasCustomName()) zoglin.setCustomNameTag(this.getCustomNameTag());
+            zoglin.addPotionEffect(new net.minecraft.potion.PotionEffect(net.minecraft.init.MobEffects.NAUSEA, 200, 0));
+            this.world.spawnEntity(zoglin);
+            this.setDead();
+        }
+    }
+
+    @Override
+    public void writeEntityToNBT(net.minecraft.nbt.NBTTagCompound tag) {
+        super.writeEntityToNBT(tag);
+        tag.setInteger("TimeInOverworld", this.timeOutsideNether);
+    }
+
+    @Override
+    public void readEntityFromNBT(net.minecraft.nbt.NBTTagCompound tag) {
+        super.readEntityFromNBT(tag);
+        this.timeOutsideNether = tag.getInteger("TimeInOverworld");
+    }
+
     @Override
     protected void dropFewItems(boolean wasRecentlyHit, int lootingModifier) {
         this.dropItem(Items.PORKCHOP, 2 + this.rand.nextInt(3 + lootingModifier));
@@ -50,7 +84,7 @@ public class EntityHoglin extends EntityMob {
         }
     }
 
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.ENTITY_PIG_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource s) { return SoundEvents.ENTITY_PIG_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.ENTITY_PIG_DEATH; }
+    @Override protected SoundEvent getAmbientSound() { return fr.frostbreker.netherite.init.ModSounds.HOGLIN_AMBIENT; }
+    @Override protected SoundEvent getHurtSound(DamageSource s) { return fr.frostbreker.netherite.init.ModSounds.HOGLIN_HURT; }
+    @Override protected SoundEvent getDeathSound() { return fr.frostbreker.netherite.init.ModSounds.HOGLIN_DEATH; }
 }

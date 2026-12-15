@@ -41,10 +41,10 @@ public class EntityPiglinBrute extends EntityMob {
         super.applyEntityAttributes();
         this.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(50.0D);
         this.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.35D);
-        this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(9.0D);
+        this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(7.0D);
     }
 
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.ENTITY_ZOMBIE_PIG_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource s) { return SoundEvents.ENTITY_ZOMBIE_PIG_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.ENTITY_ZOMBIE_PIG_DEATH; }
+    @Override protected SoundEvent getAmbientSound() { return fr.frostbreker.netherite.init.ModSounds.PIGLIN_BRUTE_AMBIENT; }
+    @Override protected SoundEvent getHurtSound(DamageSource s) { return fr.frostbreker.netherite.init.ModSounds.PIGLIN_BRUTE_HURT; }
+    @Override protected SoundEvent getDeathSound() { return fr.frostbreker.netherite.init.ModSounds.PIGLIN_BRUTE_DEATH; }
 }

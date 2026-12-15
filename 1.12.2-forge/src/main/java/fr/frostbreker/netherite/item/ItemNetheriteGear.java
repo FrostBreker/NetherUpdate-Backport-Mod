@@ -68,6 +68,19 @@ public final class ItemNetheriteGear {
             setTranslationKey(NetherUpdateMod.MOD_ID + "." + name);
             setCreativeTab(NetherUpdateMod.TAB);
         }
+
+        /** Vanilla 1.16 netherite hoe: attack damage 1, attack speed 4. */
+        @Override
+        public com.google.common.collect.Multimap<String, net.minecraft.entity.ai.attributes.AttributeModifier> getItemAttributeModifiers(EntityEquipmentSlot slot) {
+            com.google.common.collect.Multimap<String, net.minecraft.entity.ai.attributes.AttributeModifier> m = com.google.common.collect.HashMultimap.create();
+            if (slot == EntityEquipmentSlot.MAINHAND) {
+                m.put(net.minecraft.entity.SharedMonsterAttributes.ATTACK_DAMAGE.getName(),
+                        new net.minecraft.entity.ai.attributes.AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Weapon modifier", 0.0D, 0));
+                m.put(net.minecraft.entity.SharedMonsterAttributes.ATTACK_SPEED.getName(),
+                        new net.minecraft.entity.ai.attributes.AttributeModifier(ATTACK_SPEED_MODIFIER, "Weapon modifier", 0.0D, 0));
+            }
+            return m;
+        }
     }
 
     public static class Armor extends ItemArmor {

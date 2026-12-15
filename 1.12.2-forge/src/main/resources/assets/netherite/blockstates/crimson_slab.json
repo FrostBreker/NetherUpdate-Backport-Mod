@@ -1,7 +1,13 @@
 {
   "variants": {
-    "normal": {
+    "type=bottom": {
       "model": "netherite:crimson_slab"
+    },
+    "type=top": {
+      "model": "netherite:crimson_slab_top"
+    },
+    "type=double": {
+      "model": "netherite:crimson_planks"
     }
   }
 }

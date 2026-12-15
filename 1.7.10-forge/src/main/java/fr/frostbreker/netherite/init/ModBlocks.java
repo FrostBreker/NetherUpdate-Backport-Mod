@@ -104,7 +104,8 @@ public final class ModBlocks {
     }
 
     private static Block reg(String name, Block b) {
-        GameRegistry.registerBlock(b, name);
+        if (b instanceof Blocks116.Slab) GameRegistry.registerBlock(b, Blocks116.SlabItem.class, name);
+        else GameRegistry.registerBlock(b, name);
         return b;
     }
 }

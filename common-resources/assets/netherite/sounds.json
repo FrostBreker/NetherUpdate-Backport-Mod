@@ -7,5 +7,766 @@
         "stream": true
       }
     ]
+  },
+  "entity.hoglin.ambient": {
+    "sounds": [
+      {
+        "name": "netherite:mob/hoglin/idle1",
+        "volume": 0.65
+      },
+      {
+        "name": "netherite:mob/hoglin/idle2",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/hoglin/idle3",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/hoglin/idle4",
+        "volume": 0.7
+      },
+      {
+        "name": "netherite:mob/hoglin/idle5",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/hoglin/idle6",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/hoglin/idle7",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/hoglin/idle8",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/hoglin/idle9",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/hoglin/idle10",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/hoglin/idle11",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.entity.hoglin.ambient"
+  },
+  "entity.hoglin.angry": {
+    "sounds": [
+      "netherite:mob/hoglin/angry1",
+      "netherite:mob/hoglin/angry2",
+      "netherite:mob/hoglin/angry3",
+      "netherite:mob/hoglin/angry4",
+      "netherite:mob/hoglin/angry5",
+      "netherite:mob/hoglin/angry6"
+    ],
+    "subtitle": "subtitles.entity.hoglin.angry"
+  },
+  "entity.hoglin.attack": {
+    "sounds": [
+      {
+        "name": "netherite:mob/hoglin/attack1",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/hoglin/attack1",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/hoglin/attack2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/hoglin/attack2",
+        "pitch": 0.8,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.hoglin.attack"
+  },
+  "entity.hoglin.converted_to_zombified": {
+    "sounds": [
+      {
+        "name": "netherite:mob/hoglin/converted1",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/hoglin/converted2",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.hoglin.converted_to_zombified"
+  },
+  "entity.hoglin.death": {
+    "sounds": [
+      {
+        "name": "netherite:mob/hoglin/death1",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/hoglin/death2",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/hoglin/death3",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.entity.hoglin.death"
+  },
+  "entity.hoglin.hurt": {
+    "sounds": [
+      {
+        "name": "netherite:mob/hoglin/hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/hoglin/hurt2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/hoglin/hurt3",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/hoglin/hurt4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.hoglin.hurt"
+  },
+  "entity.hoglin.retreat": {
+    "sounds": [
+      {
+        "name": "netherite:mob/hoglin/idle11",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/hoglin/retreat1",
+        "volume": 0.7
+      },
+      {
+        "name": "netherite:mob/hoglin/retreat2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/hoglin/retreat3",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.hoglin.retreat"
+  },
+  "entity.hoglin.step": {
+    "sounds": [
+      "netherite:mob/hoglin/step1",
+      "netherite:mob/hoglin/step2",
+      "netherite:mob/hoglin/step3",
+      "netherite:mob/hoglin/step4",
+      "netherite:mob/hoglin/step5",
+      "netherite:mob/hoglin/step6"
+    ],
+    "subtitle": "subtitles.entity.hoglin.step"
+  },
+  "entity.piglin.admiring_item": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin/admire1",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin/admire2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin/celebrate2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin/celebrate4",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.admiring_item"
+  },
+  "entity.piglin.ambient": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin/idle1",
+        "volume": 0.66
+      },
+      {
+        "name": "netherite:mob/piglin/idle2",
+        "volume": 0.66
+      },
+      {
+        "name": "netherite:mob/piglin/idle3",
+        "volume": 0.66
+      },
+      {
+        "name": "netherite:mob/piglin/idle4",
+        "volume": 0.66
+      },
+      {
+        "name": "netherite:mob/piglin/idle5",
+        "volume": 0.66
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.ambient"
+  },
+  "entity.piglin.angry": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin/angry1",
+        "volume": 0.7
+      },
+      {
+        "name": "netherite:mob/piglin/angry2",
+        "volume": 0.7
+      },
+      {
+        "name": "netherite:mob/piglin/angry3",
+        "volume": 0.7
+      },
+      {
+        "name": "netherite:mob/piglin/angry4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.angry"
+  },
+  "entity.piglin.celebrate": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin/celebrate1",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin/celebrate2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin/celebrate3",
+        "volume": 0.75
+      },
+      {
+        "name": "netherite:mob/piglin/celebrate4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.celebrate"
+  },
+  "entity.piglin.converted_to_zombified": {
+    "sounds": [
+      "netherite:mob/piglin/converted1",
+      "netherite:mob/piglin/converted2"
+    ],
+    "subtitle": "subtitles.entity.piglin.converted_to_zombified"
+  },
+  "entity.piglin.death": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin/death1",
+        "volume": 0.7
+      },
+      {
+        "name": "netherite:mob/piglin/death2",
+        "volume": 0.7
+      },
+      {
+        "name": "netherite:mob/piglin/death3",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin/death4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.death"
+  },
+  "entity.piglin.hurt": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin/hurt1",
+        "volume": 0.7
+      },
+      {
+        "name": "netherite:mob/piglin/hurt2",
+        "volume": 0.7
+      },
+      {
+        "name": "netherite:mob/piglin/hurt3",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.hurt"
+  },
+  "entity.piglin.jealous": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin/jealous1",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin/jealous2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin/jealous3",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin/jealous4",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin/jealous5",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.jealous"
+  },
+  "entity.piglin.retreat": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin/retreat1",
+        "volume": 0.65
+      },
+      {
+        "name": "netherite:mob/piglin/retreat2",
+        "volume": 0.65
+      },
+      {
+        "name": "netherite:mob/piglin/retreat3",
+        "volume": 0.65
+      },
+      {
+        "name": "netherite:mob/piglin/retreat4",
+        "volume": 0.65
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.retreat"
+  },
+  "entity.piglin.step": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin/step1",
+        "volume": 0.75
+      },
+      {
+        "name": "netherite:mob/piglin/step2",
+        "volume": 0.75
+      },
+      {
+        "name": "netherite:mob/piglin/step3",
+        "volume": 0.75
+      },
+      {
+        "name": "netherite:mob/piglin/step4",
+        "volume": 0.75
+      },
+      {
+        "name": "netherite:mob/piglin/step5",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.step"
+  },
+  "entity.piglin_brute.ambient": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin_brute/idle1",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/idle2",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/idle3",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/idle4",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/idle5",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/idle6",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/idle7",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/idle8",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/idle9",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin_brute.ambient"
+  },
+  "entity.piglin_brute.angry": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin_brute/angry1",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/angry2",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/angry3",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/angry4",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin_brute/angry5",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin_brute.angry"
+  },
+  "entity.piglin_brute.converted_to_zombified": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin/converted1",
+        "pitch": 0.9
+      },
+      {
+        "name": "netherite:mob/piglin/converted2",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin_brute.converted_to_zombified"
+  },
+  "entity.piglin_brute.death": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin_brute/death1",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin_brute/death2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/piglin_brute/death3",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin_brute.death"
+  },
+  "entity.piglin_brute.hurt": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin_brute/hurt1",
+        "volume": 0.64
+      },
+      {
+        "name": "netherite:mob/piglin_brute/hurt2",
+        "volume": 0.64
+      },
+      {
+        "name": "netherite:mob/piglin_brute/hurt3",
+        "volume": 0.64
+      },
+      {
+        "name": "netherite:mob/piglin_brute/hurt4",
+        "volume": 0.65
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin_brute.hurt"
+  },
+  "entity.piglin_brute.step": {
+    "sounds": [
+      {
+        "name": "netherite:mob/piglin_brute/step1",
+        "volume": 0.75
+      },
+      {
+        "name": "netherite:mob/piglin_brute/step2",
+        "volume": 0.75
+      },
+      {
+        "name": "netherite:mob/piglin_brute/step3",
+        "volume": 0.75
+      },
+      {
+        "name": "netherite:mob/piglin_brute/step4",
+        "volume": 0.75
+      },
+      {
+        "name": "netherite:mob/piglin_brute/step5",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin_brute.step"
+  },
+  "entity.strider.ambient": {
+    "sounds": [
+      "netherite:mob/strider/idle1",
+      "netherite:mob/strider/idle2",
+      "netherite:mob/strider/idle3",
+      "netherite:mob/strider/idle4",
+      "netherite:mob/strider/idle5",
+      "netherite:mob/strider/idle6"
+    ],
+    "subtitle": "subtitles.entity.strider.idle"
+  },
+  "entity.strider.death": {
+    "sounds": [
+      "netherite:mob/strider/death1",
+      "netherite:mob/strider/death2",
+      "netherite:mob/strider/death3",
+      "netherite:mob/strider/death4"
+    ],
+    "subtitle": "subtitles.entity.strider.death"
+  },
+  "entity.strider.eat": {
+    "sounds": [
+      "netherite:mob/strider/eat1",
+      "netherite:mob/strider/eat2",
+      "netherite:mob/strider/eat3"
+    ],
+    "subtitle": "subtitles.entity.strider.eat"
+  },
+  "entity.strider.happy": {
+    "sounds": [
+      "netherite:mob/strider/happy1",
+      "netherite:mob/strider/happy2",
+      "netherite:mob/strider/happy3",
+      "netherite:mob/strider/happy4",
+      "netherite:mob/strider/happy5"
+    ],
+    "subtitle": "subtitles.entity.strider.happy"
+  },
+  "entity.strider.hurt": {
+    "sounds": [
+      "netherite:mob/strider/hurt1",
+      "netherite:mob/strider/hurt2",
+      "netherite:mob/strider/hurt3",
+      "netherite:mob/strider/hurt4"
+    ],
+    "subtitle": "subtitles.entity.strider.hurt"
+  },
+  "entity.strider.retreat": {
+    "sounds": [
+      {
+        "name": "netherite:mob/strider/retreat1",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/strider/retreat2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/strider/retreat3",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/strider/retreat4",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/strider/retreat5",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.strider.retreat"
+  },
+  "entity.strider.saddle": {
+    "sounds": [
+      "netherite:mob/horse/leather"
+    ]
+  },
+  "entity.strider.step": {
+    "sounds": [
+      {
+        "name": "netherite:mob/strider/step1",
+        "volume": 0.25
+      },
+      {
+        "name": "netherite:mob/strider/step2",
+        "volume": 0.25
+      },
+      {
+        "name": "netherite:mob/strider/step3",
+        "volume": 0.25
+      },
+      {
+        "name": "netherite:mob/strider/step4",
+        "volume": 0.25
+      },
+      {
+        "name": "netherite:mob/strider/step5",
+        "volume": 0.25
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.strider.step_lava": {
+    "sounds": [
+      {
+        "name": "netherite:mob/strider/step_lava1",
+        "volume": 0.2
+      },
+      {
+        "name": "netherite:mob/strider/step_lava2",
+        "volume": 0.2
+      },
+      {
+        "name": "netherite:mob/strider/step_lava3",
+        "volume": 0.2
+      },
+      {
+        "name": "netherite:mob/strider/step_lava4",
+        "volume": 0.2
+      },
+      {
+        "name": "netherite:mob/strider/step_lava5",
+        "volume": 0.2
+      },
+      {
+        "name": "netherite:mob/strider/step_lava6",
+        "volume": 0.2
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.zoglin.ambient": {
+    "sounds": [
+      {
+        "name": "netherite:mob/zoglin/idle1",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/zoglin/idle1",
+        "pitch": 0.8,
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/zoglin/idle2",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/zoglin/idle3",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/zoglin/idle4",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/zoglin/idle5",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/zoglin/idle6",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.entity.zoglin.ambient"
+  },
+  "entity.zoglin.angry": {
+    "sounds": [
+      {
+        "name": "netherite:mob/zoglin/angry1",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/zoglin/angry2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/zoglin/angry3",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.zoglin.angry"
+  },
+  "entity.zoglin.attack": {
+    "sounds": [
+      {
+        "name": "netherite:mob/zoglin/attack1",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/zoglin/attack1",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/zoglin/attack2",
+        "volume": 0.8
+      },
+      {
+        "name": "netherite:mob/zoglin/attack2",
+        "pitch": 0.8,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.zoglin.attack"
+  },
+  "entity.zoglin.death": {
+    "sounds": [
+      {
+        "name": "netherite:mob/zoglin/death1",
+        "volume": 0.93
+      },
+      {
+        "name": "netherite:mob/zoglin/death2",
+        "volume": 0.93
+      },
+      {
+        "name": "netherite:mob/zoglin/death3",
+        "volume": 0.93
+      }
+    ],
+    "subtitle": "subtitles.entity.zoglin.death"
+  },
+  "entity.zoglin.hurt": {
+    "sounds": [
+      {
+        "name": "netherite:mob/zoglin/hurt1",
+        "volume": 0.83
+      },
+      {
+        "name": "netherite:mob/zoglin/hurt2",
+        "volume": 0.9
+      },
+      {
+        "name": "netherite:mob/zoglin/hurt3",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.entity.zoglin.hurt"
+  },
+  "entity.zoglin.step": {
+    "sounds": [
+      "netherite:mob/zoglin/step1",
+      "netherite:mob/zoglin/step2",
+      "netherite:mob/zoglin/step3",
+      "netherite:mob/zoglin/step4",
+      "netherite:mob/zoglin/step5"
+    ],
+    "subtitle": "subtitles.entity.zoglin.step"
   }
 }

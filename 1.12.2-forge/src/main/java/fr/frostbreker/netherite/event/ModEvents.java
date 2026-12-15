@@ -99,6 +99,54 @@ public final class ModEvents {
         }
     }
 
+    /** 1.16 biome rules on 1.12's single Nether biome: piglins in wastes/crimson, hoglins in crimson only. */
+    @SubscribeEvent
+    public static void onCheckSpawn(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn event) {
+        if (event.isSpawner() || event.getWorld().provider.getDimension() != -1) return;
+        net.minecraft.entity.Entity e = event.getEntity();
+        boolean hoglin = e.getClass() == fr.frostbreker.netherite.entity.EntityHoglin.class;
+        boolean piglin = e.getClass() == fr.frostbreker.netherite.entity.EntityPiglin.class;
+        if (!hoglin && !piglin) return;
+        int region = fr.frostbreker.netherite.worldgen.NetherUpdateWorldGen.getNetherRegion(
+                event.getWorld().getSeed(), (int) Math.floor(event.getX()), (int) Math.floor(event.getZ()));
+        boolean ok = hoglin ? region == fr.frostbreker.netherite.worldgen.NetherUpdateWorldGen.REGION_CRIMSON
+                : region == fr.frostbreker.netherite.worldgen.NetherUpdateWorldGen.REGION_CRIMSON
+                || region == fr.frostbreker.netherite.worldgen.NetherUpdateWorldGen.REGION_WASTES;
+        if (!ok) event.setResult(net.minecraftforge.fml.common.eventhandler.Event.Result.DENY);
+    }
+
+    private static boolean isGuardedByPiglins(Block b) {
+        return b == Blocks.CHEST || b == Blocks.TRAPPED_CHEST || b == Blocks.ENDER_CHEST
+                || b instanceof net.minecraft.block.BlockShulkerBox
+                || b == Blocks.GOLD_BLOCK || b == Blocks.GOLD_ORE
+                || b == ModBlocks.NETHER_GOLD_ORE || b == ModBlocks.GILDED_BLACKSTONE;
+    }
+
+    private static void angerNearbyPiglins(EntityPlayer player, BlockPos pos) {
+        if (player.world.isRemote || player.capabilities.isCreativeMode) return;
+        for (fr.frostbreker.netherite.entity.EntityPiglin p : player.world.getEntitiesWithinAABB(
+                fr.frostbreker.netherite.entity.EntityPiglin.class, new net.minecraft.util.math.AxisAlignedBB(pos).grow(16.0D))) {
+            p.angerAt(player);
+        }
+    }
+
+    /** Vanilla: opening a guarded container angers piglins that see the player. */
+    @SubscribeEvent
+    public static void onOpenGuarded(PlayerInteractEvent.RightClickBlock event) {
+        Block b = event.getWorld().getBlockState(event.getPos()).getBlock();
+        if (b != Blocks.GOLD_BLOCK && b != Blocks.GOLD_ORE && isGuardedByPiglins(b) && !event.getEntityPlayer().isSneaking()) {
+            angerNearbyPiglins(event.getEntityPlayer(), event.getPos());
+        }
+    }
+
+    /** Vanilla: breaking a guarded block angers piglins that see the player. */
+    @SubscribeEvent
+    public static void onBreakGuarded(net.minecraftforge.event.world.BlockEvent.BreakEvent event) {
+        if (isGuardedByPiglins(event.getState().getBlock())) {
+            angerNearbyPiglins(event.getPlayer(), event.getPos());
+        }
+    }
+
     @SubscribeEvent
     public static void onCompassTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent event) {
         net.minecraft.item.ItemStack s = event.getItemStack();

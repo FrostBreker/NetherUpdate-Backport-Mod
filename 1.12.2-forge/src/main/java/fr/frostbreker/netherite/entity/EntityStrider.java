@@ -20,10 +20,52 @@ import net.minecraft.util.SoundEvent;
 import net.minecraft.world.World;
 
 public class EntityStrider extends EntityAnimal {
+    private static final net.minecraft.network.datasync.DataParameter<Boolean> SADDLED =
+            net.minecraft.network.datasync.EntityDataManager.createKey(EntityStrider.class, net.minecraft.network.datasync.DataSerializers.BOOLEAN);
+    private static final java.util.UUID SUFFOCATING_ID = java.util.UUID.fromString("9e362924-01de-4ddd-a2b2-d0f7a405a174");
+    private static final net.minecraft.entity.ai.attributes.AttributeModifier SUFFOCATING =
+            new net.minecraft.entity.ai.attributes.AttributeModifier(SUFFOCATING_ID, "Strider suffocating modifier", -0.34D, 1).setSaved(false);
+
+    /** Vanilla spawn rule: inside lava, with air right above the lava column. */
+    public static final net.minecraft.entity.EntityLiving.SpawnPlacementType IN_LAVA =
+            net.minecraftforge.common.util.EnumHelper.addSpawnPlacementType("NETHERITE_IN_LAVA", (world, pos) -> {
+                if (world.getBlockState(pos).getMaterial() != net.minecraft.block.material.Material.LAVA) return false;
+                net.minecraft.util.math.BlockPos.MutableBlockPos m = new net.minecraft.util.math.BlockPos.MutableBlockPos(pos);
+                do {
+                    m.move(net.minecraft.util.EnumFacing.UP);
+                } while (m.getY() < 255 && world.getBlockState(m).getMaterial() == net.minecraft.block.material.Material.LAVA);
+                return world.isAirBlock(m);
+            });
+
     public EntityStrider(World worldIn) {
         super(worldIn);
         this.setSize(0.9F, 1.7F);
         this.isImmuneToFire = true;
+    }
+
+    @Override
+    protected void entityInit() {
+        super.entityInit();
+        this.dataManager.register(SADDLED, false);
+    }
+
+    public boolean isSaddled() {
+        return this.dataManager.get(SADDLED);
+    }
+
+    @Override public boolean getCanSpawnHere() { return true; }
+    @Override public boolean isNotColliding() { return this.world.checkNoEntityCollision(this.getEntityBoundingBox(), this); }
+
+    @Override
+    public void writeEntityToNBT(net.minecraft.nbt.NBTTagCompound tag) {
+        super.writeEntityToNBT(tag);
+        tag.setBoolean("Saddle", isSaddled());
+    }
+
+    @Override
+    public void readEntityFromNBT(net.minecraft.nbt.NBTTagCompound tag) {
+        super.readEntityFromNBT(tag);
+        this.dataManager.set(SADDLED, tag.getBoolean("Saddle"));
     }
 
     @Override
@@ -39,7 +81,7 @@ public class EntityStrider extends EntityAnimal {
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
         this.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(20.0D);
-        this.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.22D);
+        this.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.175D);
     }
 
     @Override
@@ -48,6 +90,13 @@ public class EntityStrider extends EntityAnimal {
         if (this.isInLava()) {
             this.motionY = 0.08D;
             this.onGround = true;
+        }
+        if (!this.world.isRemote) {
+            boolean warm = this.isInLava() || this.world.getBlockState(new net.minecraft.util.math.BlockPos(this.posX, this.posY - 0.1D, this.posZ))
+                    .getMaterial() == net.minecraft.block.material.Material.LAVA;
+            net.minecraft.entity.ai.attributes.IAttributeInstance speed = this.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED);
+            if (!warm && speed.getModifier(SUFFOCATING_ID) == null) speed.applyModifier(SUFFOCATING);
+            else if (warm && speed.getModifier(SUFFOCATING_ID) != null) speed.removeModifier(SUFFOCATING_ID);
         }
     }
 
@@ -63,7 +112,15 @@ public class EntityStrider extends EntityAnimal {
             }
             return true;
         }
-        if (held.isEmpty() && !this.isBeingRidden()) {
+        if (held.getItem() == Items.SADDLE && !isSaddled() && !this.isChild()) {
+            if (!this.world.isRemote) {
+                this.dataManager.set(SADDLED, true);
+                this.world.playSound(null, this.posX, this.posY, this.posZ, SoundEvents.ENTITY_PIG_SADDLE, this.getSoundCategory(), 0.5F, 1.0F);
+                if (!player.capabilities.isCreativeMode) held.shrink(1);
+            }
+            return true;
+        }
+        if (isSaddled() && !this.isBeingRidden() && !player.isSneaking() && !this.isBreedingItem(held)) {
             if (!this.world.isRemote) player.startRiding(this);
             return true;
         }
@@ -101,8 +158,19 @@ public class EntityStrider extends EntityAnimal {
         this.dropItem(Items.STRING, 2 + this.rand.nextInt(4 + lootingModifier));
     }
 
+    @Override
+    protected void dropEquipment(boolean wasRecentlyHit, int lootingModifier) {
+        super.dropEquipment(wasRecentlyHit, lootingModifier);
+        if (isSaddled()) this.dropItem(Items.SADDLE, 1);
+    }
+
+    @Override
+    public boolean isBreedingItem(ItemStack stack) {
+        return stack.getItem() == Item.getItemFromBlock(ModBlocks.WARPED_FUNGUS);
+    }
+
     @Override public EntityAgeable createChild(EntityAgeable ageable) { return new EntityStrider(this.world); }
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.ENTITY_CHICKEN_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource s) { return SoundEvents.ENTITY_CHICKEN_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.ENTITY_CHICKEN_DEATH; }
+    @Override protected SoundEvent getAmbientSound() { return fr.frostbreker.netherite.init.ModSounds.STRIDER_AMBIENT; }
+    @Override protected SoundEvent getHurtSound(DamageSource s) { return fr.frostbreker.netherite.init.ModSounds.STRIDER_HURT; }
+    @Override protected SoundEvent getDeathSound() { return fr.frostbreker.netherite.init.ModSounds.STRIDER_DEATH; }
 }

@@ -118,7 +118,7 @@ public final class ModBlocks {
     @SubscribeEvent
     public static void registerItemBlocks(RegistryEvent.Register<Item> event) {
         for (Block b : ALL_BLOCKS) {
-            ItemBlock ib = new ItemBlock(b);
+            ItemBlock ib = b instanceof SpecialBlocks116.Slab116 ? new SpecialBlocks116.SlabItem(b) : new ItemBlock(b);
             ib.setRegistryName(b.getRegistryName());
             event.getRegistry().register(ib);
         }

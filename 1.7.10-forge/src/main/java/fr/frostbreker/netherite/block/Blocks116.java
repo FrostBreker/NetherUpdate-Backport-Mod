@@ -209,21 +209,44 @@ public final class Blocks116 {
         }
     }
 
+    /**
+     * Nether gold ore: 2-6 nuggets with the ore_drops fortune bonus, 0-1 XP.
+     * Gilded blackstone: gold nuggets 2-5 with chance 10 / 14.3 / 25 / 100 % by fortune level, else itself.
+     */
     public static class GoldOre extends Simple {
+        private static final float[] GILDED_CHANCE = {0.1F, 0.14285715F, 0.25F, 1.0F};
         private final boolean gilded;
         public GoldOre(String name, boolean gilded) {
-            super(name, Material.rock, soundTypeStone, 3.0F, 3.0F, "pickaxe", 0, 0.0F);
+            super(name, Material.rock, soundTypeStone, gilded ? 1.5F : 3.0F, gilded ? 6.0F : 3.0F, "pickaxe", 0, 0.0F);
             this.gilded = gilded;
         }
         @Override
-        public Item getItemDropped(int meta, Random rand, int fortune) {
-            if (gilded && rand.nextInt(10) != 0) return Item.getItemFromBlock(this);
-            return Items.gold_nugget;
+        public java.util.ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
+            java.util.ArrayList<ItemStack> drops = new java.util.ArrayList<ItemStack>();
+            Random rand = world.rand;
+            if (gilded) {
+                if (rand.nextFloat() < GILDED_CHANCE[Math.min(Math.max(fortune, 0), 3)]) {
+                    drops.add(new ItemStack(Items.gold_nugget, 2 + rand.nextInt(4)));
+                } else {
+                    drops.add(new ItemStack(this));
+                }
+                return drops;
+            }
+            int count = 2 + rand.nextInt(5);
+            if (fortune > 0) {
+                int bonus = rand.nextInt(fortune + 2) - 1;
+                if (bonus < 0) bonus = 0;
+                count *= bonus + 1;
+            }
+            drops.add(new ItemStack(Items.gold_nugget, count));
+            return drops;
         }
         @Override
-        public int quantityDropped(Random rand) {
-            return gilded ? 2 + rand.nextInt(4) : 2 + rand.nextInt(5);
+        public int getExpDrop(IBlockAccess world, int meta, int fortune) {
+            return gilded ? 0 : new Random().nextInt(2);
         }
+        @Override
+        public boolean canSilkHarvest(World world, EntityPlayer player, int x, int y, int z, int meta) { return true; }
     }
 
     public static class Nylium extends TopSideBottom implements net.minecraft.block.IGrowable {
@@ -298,15 +321,89 @@ public final class Blocks116 {
         }
     }
 
+    /** Vanilla-style slab. Metadata: 0 bottom, 1 top, 2 double. */
     public static class Slab extends Simple {
         public Slab(String name, Material mat, Block.SoundType sound, float h, float r, String tex) {
-            super(name, mat, sound, h, r, null, -1, 0.0F);
+            super(name, mat, sound, h, r, mat == Material.rock ? "pickaxe" : null, mat == Material.rock ? 0 : -1, 0.0F);
             setBlockTextureName(NetherUpdateMod.MOD_ID + ":" + tex);
             setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
+            setLightOpacity(255);
             useNeighborBrightness = true;
         }
         @Override public boolean isOpaqueCube() { return false; }
         @Override public boolean renderAsNormalBlock() { return false; }
+        @Override
+        public void setBlockBoundsBasedOnState(IBlockAccess w, int x, int y, int z) {
+            int m = w.getBlockMetadata(x, y, z);
+            if (m == 2) setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+            else if (m == 1) setBlockBounds(0.0F, 0.5F, 0.0F, 1.0F, 1.0F, 1.0F);
+            else setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
+        }
+        @Override public void setBlockBoundsForItemRender() { setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F); }
+        @Override
+        @SuppressWarnings({"rawtypes"})
+        public void addCollisionBoxesToList(World w, int x, int y, int z, net.minecraft.util.AxisAlignedBB mask, List list, net.minecraft.entity.Entity e) {
+            setBlockBoundsBasedOnState(w, x, y, z);
+            super.addCollisionBoxesToList(w, x, y, z, mask, list, e);
+        }
+        @Override
+        public int onBlockPlaced(World w, int x, int y, int z, int side, float hx, float hy, float hz, int meta) {
+            return (side == 0 || (side != 1 && hy > 0.5F)) ? 1 : 0;
+        }
+        /** Double slabs drop two slabs, like the vanilla loot table. */
+        @Override public int quantityDropped(int meta, int fortune, Random r) { return meta == 2 ? 2 : 1; }
+        @Override public int damageDropped(int meta) { return 0; }
+        @Override public int getDamageValue(World w, int x, int y, int z) { return 0; }
+        @Override public boolean canSilkHarvest(World w, EntityPlayer p, int x, int y, int z, int meta) { return false; }
+        @Override
+        public boolean isSideSolid(IBlockAccess w, int x, int y, int z, net.minecraftforge.common.util.ForgeDirection side) {
+            int m = w.getBlockMetadata(x, y, z);
+            return m == 2 || (m == 0 && side == net.minecraftforge.common.util.ForgeDirection.DOWN)
+                    || (m == 1 && side == net.minecraftforge.common.util.ForgeDirection.UP);
+        }
+    }
+
+    /** Slab item: clicking a single slab of the same kind turns it into a double slab. */
+    public static class SlabItem extends net.minecraft.item.ItemBlock {
+        public SlabItem(Block block) { super(block); }
+
+        private boolean canMerge(World w, int x, int y, int z, int side, boolean clickedFace) {
+            if (w.getBlock(x, y, z) != this.field_150939_a) return false;
+            int m = w.getBlockMetadata(x, y, z);
+            if (m == 2) return false;
+            return !clickedFace || (side == 1 && m == 0) || (side == 0 && m == 1);
+        }
+
+        @Override
+        public boolean onItemUse(ItemStack stack, EntityPlayer player, World w, int x, int y, int z, int side, float hx, float hy, float hz) {
+            if (stack.stackSize == 0 || !player.canPlayerEdit(x, y, z, side, stack)) return false;
+            if (canMerge(w, x, y, z, side, true) && merge(w, x, y, z, stack, player)) return true;
+            int ox = x + net.minecraft.util.Facing.offsetsXForSide[side];
+            int oy = y + net.minecraft.util.Facing.offsetsYForSide[side];
+            int oz = z + net.minecraft.util.Facing.offsetsZForSide[side];
+            if (canMerge(w, ox, oy, oz, side, false) && merge(w, ox, oy, oz, stack, player)) return true;
+            return super.onItemUse(stack, player, w, x, y, z, side, hx, hy, hz);
+        }
+
+        private boolean merge(World w, int x, int y, int z, ItemStack stack, EntityPlayer player) {
+            if (!w.checkNoEntityCollision(net.minecraft.util.AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1))) return false;
+            if (w.setBlockMetadataWithNotify(x, y, z, 2, 3)) {
+                Block.SoundType st = this.field_150939_a.stepSound;
+                w.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, st.func_150496_b(), (st.getVolume() + 1.0F) / 2.0F, st.getPitch() * 0.8F);
+                if (!player.capabilities.isCreativeMode) stack.stackSize--;
+            }
+            return true;
+        }
+
+        @SideOnly(Side.CLIENT)
+        @Override
+        public boolean func_150936_a(World w, int x, int y, int z, int side, EntityPlayer p, ItemStack s) {
+            int ox = x + net.minecraft.util.Facing.offsetsXForSide[side];
+            int oy = y + net.minecraft.util.Facing.offsetsYForSide[side];
+            int oz = z + net.minecraft.util.Facing.offsetsZForSide[side];
+            if (canMerge(w, x, y, z, side, true) || canMerge(w, ox, oy, oz, side, false)) return true;
+            return super.func_150936_a(w, x, y, z, side, p, s);
+        }
     }
 
     public static class Door extends net.minecraft.block.BlockDoor {
@@ -351,7 +448,8 @@ public final class Blocks116 {
         @Override
         public int getLightValue(IBlockAccess world, int x, int y, int z) {
             int c = world.getBlockMetadata(x, y, z);
-            return c == 0 ? 0 : Math.min(15, 3 + c * 3);
+            // Vanilla: floor(charges / 4 * 15) -> 0, 3, 7, 11, 15
+            return c * 15 / 4;
         }
 
         @Override

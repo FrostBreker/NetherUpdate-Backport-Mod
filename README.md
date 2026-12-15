@@ -6,7 +6,7 @@
 
 [![CurseForge](https://img.shields.io/badge/CurseForge-NetherUpdate-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/netherite-1-7-10-1-12-1-14)
 [![Modrinth](https://img.shields.io/badge/Modrinth-NetherUpdate-00AF5C?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/netherupdate-netherite)
-[![Requires](https://img.shields.io/badge/Requires-FrostBackportLib%201.0.0+-3B82F6?style=for-the-badge)](https://github.com/FrostBreker/FrostBackportLib)
+[![Requires](https://img.shields.io/badge/Requires-FrostBackportLib%201.0.1+-3B82F6?style=for-the-badge)](https://github.com/FrostBreker/FrostBackportLib)
 
 **NetherUpdate** (`netherite`) brings the **Minecraft 1.16 _Nether Update_** to classic versions of Minecraft Forge (**1.12.2** & **1.7.10**) with full feature parity, official 1.16.5 textures & *Pigstep* audio, and automatic cross-mod synergies via the **FrostBackport Ecosystem**.
 
@@ -16,8 +16,8 @@
 
 | Minecraft | Latest Version | Loader | Java | Required Library | Status |
 | :--- | :---: | :--- | :---: | :---: | :---: |
-| **1.12.2** | `2.0.0` | Forge 14.23.5 (rec. `2860`) | 8 | `FrostBackportLib 1.0.0+` | ✅ Supported |
-| **1.7.10** | `2.0.0` | Forge 10.13.4 (rec. `1614`) | 8 | `FrostBackportLib 1.0.0+` | ✅ Supported |
+| **1.12.2** | `2.0.1` | Forge 14.23.5 (rec. `2860`) | 8 | `FrostBackportLib 1.0.1+` | ✅ Supported |
+| **1.7.10** | `2.0.1` | Forge 10.13.4 (rec. `1614`) | 8 | `FrostBackportLib 1.0.1+` | ✅ Supported |
 
 ---
 
@@ -38,6 +38,7 @@
 | **FrostBackportLib** *(Required)* | Shared APIs, tags & config | [FrostBreker/FrostBackportLib](https://github.com/FrostBreker/FrostBackportLib) |
 | **OneTwentyOneBackport** | Minecraft 1.21 *Tricky Trials* | [FrostBreker/OneTwentyOneBackport](https://github.com/FrostBreker/OneTwentyOneBackport) |
 | **OneTwentyBackport** | Minecraft 1.20 *Trails & Tales* | [FrostBreker/OneTwentyBackport](https://github.com/FrostBreker/OneTwentyBackport) |
+| **CavesAndCliffsBackport** | Minecraft 1.17 & 1.18 *Caves & Cliffs* | [FrostBreker/CavesAndCliffsBackport](https://github.com/FrostBreker/CavesAndCliffsBackport) |
 | **NetherUpdate** *(this repo)* | Minecraft 1.16 *Nether Update* | [FrostBreker/NetherUpdate-Backport-Mod](https://github.com/FrostBreker/NetherUpdate-Backport-Mod) |
 
 ---

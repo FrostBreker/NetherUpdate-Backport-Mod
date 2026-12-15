@@ -26,34 +26,45 @@ import java.util.Random;
  * Basalt Deltas, and Nether Wastes) using smooth 2D regional noise, plus Ancient Debris & Nether Gold Ore.
  */
 public class NetherUpdateWorldGen implements IWorldGenerator {
-    private static final int REGION_WASTES = 0;
-    private static final int REGION_CRIMSON = 1;
-    private static final int REGION_WARPED = 2;
-    private static final int REGION_SOUL_VALLEY = 3;
-    private static final int REGION_BASALT_DELTAS = 4;
+    public static final int REGION_WASTES = 0;
+    public static final int REGION_CRIMSON = 1;
+    public static final int REGION_WARPED = 2;
+    public static final int REGION_SOUL_VALLEY = 3;
+    public static final int REGION_BASALT_DELTAS = 4;
 
     private final WorldGenMinable netherGold = new WorldGenMinable(ModBlocks.NETHER_GOLD_ORE.getDefaultState(), 10, BlockMatcher.forBlock(Blocks.NETHERRACK));
     private final WorldGenMinable blackstone = new WorldGenMinable(ModBlocks.BLACKSTONE.getDefaultState(), 28, BlockMatcher.forBlock(Blocks.NETHERRACK));
 
     /**
-     * Direct Ancient Debris vein generator (1.12.2's WorldGenMinable skips veins of size <= 3).
-     * Places 1-3 blocks directly in Netherrack!
+     * Vanilla 1.16 no_surface_ore feature: rand(size + 1) attempts, each offset by
+     * round((nextFloat - nextFloat) * min(attempt, 7)), only replacing Nether base stone
+     * that is not touching air.
      */
-    private static void generateAncientDebrisVein(World world, Random rand, int x, int y, int z, int maxSize) {
-        int count = 1 + rand.nextInt(maxSize);
-        BlockPos cur = new BlockPos(x, y, z);
-        for (int i = 0; i < count; i++) {
-            if (world.getBlockState(cur).getBlock() == Blocks.NETHERRACK) {
-                world.setBlockState(cur, ModBlocks.ANCIENT_DEBRIS.getDefaultState(), 2);
+    private static void generateAncientDebrisVein(World world, Random rand, BlockPos origin, int size) {
+        int attempts = rand.nextInt(size + 1);
+        for (int j = 0; j < attempts; j++) {
+            int d = Math.min(j, 7);
+            BlockPos p = origin.add(Math.round((rand.nextFloat() - rand.nextFloat()) * d),
+                    Math.round((rand.nextFloat() - rand.nextFloat()) * d),
+                    Math.round((rand.nextFloat() - rand.nextFloat()) * d));
+            Block b = world.getBlockState(p).getBlock();
+            if ((b == Blocks.NETHERRACK || b == ModBlocks.BASALT || b == ModBlocks.BLACKSTONE) && !isFacingAir(world, p)) {
+                world.setBlockState(p, ModBlocks.ANCIENT_DEBRIS.getDefaultState(), 2);
             }
-            cur = cur.add(rand.nextInt(3) - 1, rand.nextInt(2) - rand.nextInt(2), rand.nextInt(3) - 1);
         }
+    }
+
+    private static boolean isFacingAir(World world, BlockPos pos) {
+        for (net.minecraft.util.EnumFacing f : net.minecraft.util.EnumFacing.values()) {
+            if (world.isAirBlock(pos.offset(f))) return true;
+        }
+        return false;
     }
 
     /**
      * Smooth deterministic 2D region selector (~5x5 chunks = 80x80 blocks per biome region).
      */
-    private static int getNetherRegion(long seed, int blockX, int blockZ) {
+    public static int getNetherRegion(long seed, int blockX, int blockZ) {
         double scale = 0.011D;
         double n1 = Math.sin(blockX * scale + (seed & 0xFF) * 0.13) * Math.cos(blockZ * scale + ((seed >> 8) & 0xFF) * 0.17);
         double n2 = Math.cos((blockX + blockZ) * scale * 0.7 + ((seed >> 16) & 0xFF) * 0.11);
@@ -84,13 +95,12 @@ public class NetherUpdateWorldGen implements IWorldGenerator {
         if (world.provider.getDimension() != -1) return;
         long seed = world.getSeed();
 
-        // 1. Ores everywhere in the Nether (guaranteed Ancient Debris veins at Y=8..22 + Y=23..119)
-        for (int i = 0; i < 2; i++) {
-            generateAncientDebrisVein(world, rand, bx + 2 + rand.nextInt(12), 8 + rand.nextInt(15), bz + 2 + rand.nextInt(12), 3);
-        }
-        generateAncientDebrisVein(world, rand, bx + 2 + rand.nextInt(12), 23 + rand.nextInt(96), bz + 2 + rand.nextInt(12), 2);
-        for (int i = 0; i < 8; i++) {
-            netherGold.generate(world, rand, new BlockPos(bx + rand.nextInt(16), 10 + rand.nextInt(108), bz + rand.nextInt(16)));
+        // 1. Ores (vanilla 1.16.5): ore_debris_large (size 3, Y 8-23), ore_debris_small (size 2, Y 8-119),
+        //    ore_gold_nether (10 veins of size 10, Y 10-107)
+        generateAncientDebrisVein(world, rand, new BlockPos(bx + rand.nextInt(16), 8 + rand.nextInt(16), bz + rand.nextInt(16)), 3);
+        generateAncientDebrisVein(world, rand, new BlockPos(bx + rand.nextInt(16), 8 + rand.nextInt(112), bz + rand.nextInt(16)), 2);
+        for (int i = 0; i < 10; i++) {
+            netherGold.generate(world, rand, new BlockPos(bx + rand.nextInt(16), 10 + rand.nextInt(98), bz + rand.nextInt(16)));
         }
         blackstone.generate(world, rand, new BlockPos(bx + rand.nextInt(16), 5 + rand.nextInt(60), bz + rand.nextInt(16)));
 
@@ -181,6 +191,19 @@ public class NetherUpdateWorldGen implements IWorldGenerator {
                 BlockPos base = new BlockPos(cx, y, cz);
                 if (world.getBlockState(base).isFullCube() && world.isAirBlock(base.up()) && world.isAirBlock(base.up(4))) {
                     generateBastionOutpost(world, rand, base);
+                    break;
+                }
+            }
+        }
+
+        // 5. Nether Ruined Portals (vanilla 1.16 spawns ruined portals in both Overworld and Nether)
+        if (rand.nextInt(120) == 0) {
+            int px = bx + 6;
+            int pz = bz + 6;
+            for (int y = 32; y < 100; y++) {
+                BlockPos base = new BlockPos(px, y, pz);
+                if (world.getBlockState(base).isFullCube() && world.isAirBlock(base.up()) && world.isAirBlock(base.up(4))) {
+                    generateRuinedPortal(world, rand, base.up());
                     break;
                 }
             }

@@ -1,7 +1,13 @@
 {
   "variants": {
-    "normal": {
+    "type=bottom": {
       "model": "netherite:warped_slab"
+    },
+    "type=top": {
+      "model": "netherite:warped_slab_top"
+    },
+    "type=double": {
+      "model": "netherite:warped_planks"
     }
   }
 }

@@ -1,7 +1,13 @@
 {
   "variants": {
-    "normal": {
+    "type=bottom": {
       "model": "netherite:blackstone_slab"
+    },
+    "type=top": {
+      "model": "netherite:blackstone_slab_top"
+    },
+    "type=double": {
+      "model": "netherite:blackstone"
     }
   }
 }

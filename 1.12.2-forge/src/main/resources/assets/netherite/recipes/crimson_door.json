@@ -1,5 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "netherite:crimson_warped_wood"
+    }
+  ],
   "pattern": [
     "PP",
     "PP",
